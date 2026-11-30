@@ -1,0 +1,15 @@
+diff --git a/subsys/usb/device_next/class/usbd_cdc_acm.c b/subsys/usb/device_next/class/usbd_cdc_acm.c
+--- a/subsys/usb/device_next/class/usbd_cdc_acm.c
++++ b/subsys/usb/device_next/class/usbd_cdc_acm.c
+@@ -382,6 +382,11 @@ static void usbd_cdc_acm_disable(struct usbd_class_data *const c_data)
+ 	const struct device *dev = usbd_class_get_private(c_data);
+ 	struct cdc_acm_uart_data *data = dev->data;
+ 
++	/* Control line state belongs to the USB configuration. */
++	data->line_state = 0;
++	data->line_state_rts = false;
++	data->line_state_dtr = false;
++
+ 	atomic_clear_bit(&data->state, CDC_ACM_CLASS_ENABLED);
+ 	atomic_clear_bit(&data->state, CDC_ACM_CLASS_SUSPENDED);
+ 	atomic_clear_bit(&data->state, CDC_ACM_RX_FIFO_BUSY);
